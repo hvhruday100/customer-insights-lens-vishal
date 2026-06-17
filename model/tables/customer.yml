@@ -1,0 +1,93 @@
+tables:
+  - name: customer
+    sql: {{ load_sql('customer') }}
+    description: Source-aligned customer profile with segment, geography, and lifetime value attributes
+    public: true
+
+    joins:
+      - name: engagement
+        relationship: one_to_one
+        sql: "{TABLE.customer_id} = {engagement.customer_id}"
+
+    dimensions:
+      - name: customer_id
+        type: number
+        column: customer_id
+        description: Unique customer identifier
+        primary_key: true
+        public: true
+
+      - name: name
+        type: string
+        column: name
+        description: Customer full name
+
+      - name: email
+        type: string
+        column: email
+        description: Customer email address
+
+      - name: customer_segment
+        type: string
+        column: customer_segment
+        description: Customer segment (Gold, Standard, etc.)
+
+      - name: country
+        type: string
+        column: country
+        description: Customer country
+
+      - name: status
+        type: string
+        column: status
+        description: Customer status (Active, Inactive)
+
+      - name: acquisition_source
+        type: string
+        column: acquisition_source
+        description: Channel through which the customer was acquired
+
+      - name: signup_date
+        type: time
+        column: signup_date
+        description: Date the customer signed up
+
+      - name: lifetime_value
+        type: number
+        column: lifetime_value
+        description: Total lifetime value of the customer
+
+      - name: total_orders
+        type: number
+        column: total_orders
+        description: Total number of orders placed by the customer
+
+    measures:
+      - name: total_customers
+        sql: "COUNT(DISTINCT {customer_id})"
+        type: number
+        description: Total number of customers
+
+      - name: avg_lifetime_value
+        sql: "AVG({lifetime_value})"
+        type: number
+        description: Average lifetime value across customers
+
+      - name: total_lifetime_value
+        sql: "SUM({lifetime_value})"
+        type: number
+        description: Sum of lifetime value across customers
+
+      - name: avg_total_orders
+        sql: "AVG({total_orders})"
+        type: number
+        description: Average order count per customer
+
+    segments:
+      - name: active_customers
+        sql: "{TABLE.status} = 'Active'"
+        description: Customers with Active status
+
+      - name: gold_segment
+        sql: "{TABLE.customer_segment} = 'Gold'"
+        description: Customers in the Gold segment

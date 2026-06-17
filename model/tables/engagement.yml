@@ -1,0 +1,74 @@
+tables:
+  - name: engagement
+    sql: {{ load_sql('engagement') }}
+    description: Customer engagement risk scores and cross-sell recommendations from consumer-aligned transform
+    public: true
+
+    dimensions:
+      - name: customer_id
+        type: number
+        column: customer_id
+        description: Unique customer identifier
+        primary_key: true
+        public: true
+
+      - name: name
+        type: string
+        column: name
+        description: Customer full name
+
+      - name: customer_segment
+        type: string
+        column: customer_segment
+        description: Customer segment
+
+      - name: country
+        type: string
+        column: country
+        description: Customer country
+
+      - name: status
+        type: string
+        column: status
+        description: Customer status
+
+      - name: acquisition_source
+        type: string
+        column: acquisition_source
+        description: Acquisition channel
+
+      - name: engagement_risk_segment
+        type: string
+        column: engagement_risk_segment
+        description: Risk tier (High Risk, Moderate Risk, Low Risk)
+
+      - name: cross_sell_recommendation
+        type: string
+        column: cross_sell_recommendation
+        description: Recommended next-best action for the customer
+
+      - name: lifetime_value
+        type: number
+        column: lifetime_value
+        description: Customer lifetime value
+
+      - name: total_orders
+        type: number
+        column: total_orders
+        description: Total orders placed by the customer
+
+      - name: engagement_score
+        type: number
+        column: engagement_score
+        description: Composite engagement score (0–1 scale)
+
+    measures:
+      - name: avg_engagement_score
+        sql: "AVG({engagement_score})"
+        type: number
+        description: Average engagement score across customers
+
+      - name: high_risk_count
+        sql: "COUNT(CASE WHEN {engagement_risk_segment} = 'High Risk' THEN 1 END)"
+        type: number
+        description: Number of customers in the High Risk segment

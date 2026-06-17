@@ -1,0 +1,67 @@
+tables:
+  - name: segment_analytics
+    sql: {{ load_sql('segment_analytics') }}
+    description: Aggregated customer KPIs by segment, country, and status from consumer-aligned transform
+    public: true
+
+    dimensions:
+      - name: customer_segment
+        type: string
+        column: customer_segment
+        description: Customer segment grouping
+
+      - name: country
+        type: string
+        column: country
+        description: Country grouping
+
+      - name: status
+        type: string
+        column: status
+        description: Customer status grouping
+
+      - name: customer_count
+        type: number
+        column: customer_count
+        description: Pre-aggregated customer count per group
+
+      - name: avg_lifetime_value
+        type: number
+        column: avg_lifetime_value
+        description: Pre-aggregated average lifetime value per group
+
+      - name: total_lifetime_value
+        type: number
+        column: total_lifetime_value
+        description: Pre-aggregated total lifetime value per group
+
+      - name: avg_total_orders
+        type: number
+        column: avg_total_orders
+        description: Pre-aggregated average orders per group
+
+      - name: total_orders_sum
+        type: number
+        column: total_orders_sum
+        description: Pre-aggregated total orders per group
+
+    measures:
+      - name: segment_customer_count
+        sql: "SUM({customer_count})"
+        type: number
+        description: Total customers across segment groups
+
+      - name: segment_total_ltv
+        sql: "SUM({total_lifetime_value})"
+        type: number
+        description: Total lifetime value across segment groups
+
+      - name: segment_avg_ltv
+        sql: "AVG({avg_lifetime_value})"
+        type: number
+        description: Average lifetime value across segment groups
+
+      - name: segment_total_orders
+        sql: "SUM({total_orders_sum})"
+        type: number
+        description: Total orders across segment groups
